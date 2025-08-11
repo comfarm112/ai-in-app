@@ -1,0 +1,24 @@
+# Hertz 配置文件
+# 这个文件由 hz 工具自动生成和管理
+
+# 项目配置
+module_name: ai-in-app
+idl_path: api/proto/chat.proto
+out_dir: .
+handler_dir: biz/handler
+model_dir: biz/model
+router_dir: biz/router
+proto_dir: api/proto
+
+# 代码生成配置
+snake_tag: true
+unset_omitempty_tag: true
+protoc: protoc
+protoc_gen_go: protoc-gen-go
+protoc_gen_go_http: protoc-gen-go-http
+protoc_gen_hertz: protoc-gen-hertz
+
+# 自定义配置
+customize_package: ""
+customize_layout: ""
+customize_template: ""

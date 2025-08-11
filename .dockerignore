@@ -1,0 +1,9 @@
+.git
+.gitignore
+README.md
+.env
+*.bat
+*.exe
+test_api.bat
+logs/
+.DS_Store

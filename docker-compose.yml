@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  ai-chat-app:
+    build: .
+    ports:
+      - "18888:18888"
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - DEEPSEEK_BASE_URL=${DEEPSEEK_BASE_URL}
+      - SERVER_PORT=18888
+      - SERVER_HOST=0.0.0.0
+    restart: unless-stopped
+    volumes:
+      - ./logs:/root/logs

@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package api;
+
+option go_package = "ai-in-app/api";
+
+// 聊天请求
+message ChatRequest {
+  string message = 1;           // 用户消息
+  string model = 2;             // 模型名称 (默认: deepseek-chat)
+  double temperature = 3;        // 温度参数 (0.0-2.0)
+  int32 max_tokens = 4;         // 最大token数
+  bool stream = 5;              // 是否流式响应
+  repeated Message history = 6;  // 对话历史
+}
+
+// 聊天消息
+message Message {
+  string role = 1;    // 角色: user, assistant, system
+  string content = 2; // 消息内容
+}
+
+// 聊天响应
+message ChatResponse {
+  string id = 1;                    // 响应ID
+  string object = 2;                // 对象类型
+  int64 created = 3;                // 创建时间
+  string model = 4;                 // 使用的模型
+  Choice choice = 5;                // 选择结果
+  Usage usage = 6;                  // 使用统计
+  string error = 7;                 // 错误信息
+}
+
+// 选择结果
+message Choice {
+  int32 index = 1;                  // 索引
+  Message message = 2;              // 消息
+  string finish_reason = 3;         // 完成原因
+}
+
+// 使用统计
+message Usage {
+  int32 prompt_tokens = 1;          // 提示token数
+  int32 completion_tokens = 2;      // 完成token数
+  int32 total_tokens = 3;           // 总token数
+}
+
+// 流式聊天响应
+message StreamChatResponse {
+  string id = 1;                    // 响应ID
+  string object = 2;                // 对象类型
+  int64 created = 3;                // 创建时间
+  string model = 4;                 // 使用的模型
+  StreamChoice choice = 5;          // 流式选择结果
+  string error = 6;                 // 错误信息
+}
+
+// 流式选择结果
+message StreamChoice {
+  int32 index = 1;                  // 索引
+  StreamDelta delta = 2;            // 增量内容
+  string finish_reason = 3;         // 完成原因
+}
+
+// 流式增量
+message StreamDelta {
+  string role = 1;                  // 角色
+  string content = 2;               // 内容
+}
+
+// 聊天服务
+service ChatService {
+  // 普通聊天
+  rpc Chat(ChatRequest) returns (ChatResponse);
+  
+  // 流式聊天
+  rpc StreamChat(ChatRequest) returns (stream StreamChatResponse);
+}

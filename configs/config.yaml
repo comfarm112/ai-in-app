@@ -1,0 +1,15 @@
+# 服务器配置
+server:
+  port: 8888
+  host: "0.0.0.0"
+
+# DeepSeek API配置
+deepseek:
+  api_key: "your_api_key_here"
+  base_url: "https://api.deepseek.com"
+  timeout: 30
+
+# 日志配置
+log:
+  level: "info"
+  format: "json"
